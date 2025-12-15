@@ -1,0 +1,185 @@
+/* === MAIN MENU === */
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#bfd7ef, #b5d1ee);
+}
+
+/* Верхняя панель */
+
+.main-menu-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.header-stat-list {
+  display: inline-flex;
+  gap: 12px;
+  padding-left: 8px;
+}
+
+.header-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 3px solid #e3c8ae;
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 0 #c9b39b;
+  background: #f7e1cb;
+}
+
+.header-stat-icon {
+  font-size: 18px;
+}
+
+.header-stat-label {
+  color: #3555a1;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.header-stat-value {
+  color: #3555a1;
+  font-weight: 700;
+}
+
+.header-energy-bar {
+  width: 80px;
+  height: 10px;
+  border: 2px solid #3555a1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #bfd7ef;
+}
+
+.header-energy-bar-fill {
+  height: 100%;
+  background: #6883c5;
+}
+
+/* Заголовок */
+
+.main-menu-title {
+  margin-bottom: 24px;
+  color: #3555a1;
+  font-family: "Press Start 2P", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 32px;
+  text-align: center;
+}
+
+/* Сетка карточек */
+
+.game-card-layout {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  max-width: 900px;
+}
+
+/* Карточка игры */
+
+.game-card {
+  min-width: 200px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.game-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 4px solid #b5d1ee;
+  border-radius: 16px;
+  padding: 24px 16px 20px;
+  box-shadow: 0 8px 0 #6883c5;
+  background: #f7e1cb;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+/* Иконка */
+
+.game-card-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  box-shadow: 0 6px 0 #3555a1;
+  color: #f7e1cb;
+  background: #6883c5;
+  font-size: 34px;
+}
+
+/* Текст */
+
+.game-card-title {
+  color: #3555a1;
+  font-weight: 700;
+  font-size: 18px;
+  text-align: center;
+}
+
+.game-card-subtitle {
+  color: #5371b9;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Кнопка PLAY */
+
+.game-card-button {
+  margin-top: 4px;
+}
+
+/* Описание по hover */
+
+.game-card-description {
+  position: absolute;
+  right: 0;
+  bottom: 75px;
+  left: 0;
+  height: 125px;
+  margin: 0 10px;
+  border: 2px solid #3555a1;
+  border-radius: 8px;
+  padding: 8px 10px;
+  opacity: 0;
+  color: #3555a1;
+  background: rgba(191, 215, 239, 0.96);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  font-size: 12px;
+  transform: translateY(8px);
+  pointer-events: none;
+}
+
+/* Наведение на карточку */
+
+.game-card-inner:hover {
+  box-shadow: 0 12px 0 #5371b9;
+  transform: translateY(-4px);
+}
+
+.game-card-inner:hover .game-card-description {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (width <= 375px) {
+  .game-card-layout {
+    display: inline;
+  }
+}

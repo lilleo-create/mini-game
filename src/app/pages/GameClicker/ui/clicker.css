@@ -1,0 +1,124 @@
+/* фон и отступы */
+.clicker-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 40px 40px;
+  background: linear-gradient(#bfd7ef, #b5d1ee);
+}
+
+/* верхняя панель */
+.clicker-topbar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+/* контент */
+.clicker-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.clicker-main-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.clicker-main-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.clicker-title {
+  color: #3555a1;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* зона самолёта */
+.clicker-airplane-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+/* кнопка-самолёт */
+.clicker-cube {
+  width: 320px;
+  height: 220px;
+  border: 6px solid #3555a1;
+  border-radius: 14px;
+  box-shadow: 0 0 0 6px #bfd7ef, 0 10px 0 #6883c5;
+  background: #f7e1cb;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.clicker-cube:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 6px #bfd7ef, 0 14px 0 #5371b9;
+}
+
+.clicker-cube:active {
+  transform: translateY(2px) scale(0.99);
+  box-shadow: 0 0 0 6px #bfd7ef, 0 8px 0 #5371b9;
+}
+
+.clicker-cube--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* картинка самолёта */
+.clicker-plane-img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 0 #3555a1);
+}
+
+/* панель действий */
+.clicker-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.clicker-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #3555a1;
+}
+
+/* адаптив */
+@media (width <= 900px) {
+  .clicker-page {
+    padding: 18px 16px 28px;
+  }
+
+  .clicker-main {
+    grid-template-columns: 1fr;
+  }
+
+  .clicker-cube {
+    width: 100%;
+    max-width: 360px;
+  }
+}

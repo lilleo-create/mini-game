@@ -1,13 +1,27 @@
 import React from "react";
-import { usePlayerStore } from "@/entities/player/model";
+import { useClicker } from "@/features/clicker/model";
 
-export const ClickCube: React.FC = () => {
-  const points = usePlayerStore((s) => s.points);
-  const addPoints = usePlayerStore((s) => s.addPoints);
+type Props = {
+  imageSrc: string;
+};
+
+export const ClickCube: React.FC<Props> = ({ imageSrc }) => {
+  const { canClick, click } = useClicker();
 
   return (
-    <div className="clicker-cube" onClick={() => addPoints(1)}>
-      {points}
-    </div>
+    <button
+      type="button"
+      className={`clicker-cube ${!canClick ? "clicker-cube--disabled" : ""}`}
+      onClick={click}
+      disabled={!canClick}
+      aria-label="Click airplane"
+    >
+      <img
+        src={imageSrc}
+        alt="Fighter"
+        className="clicker-plane-img"
+        draggable={false}
+      />
+    </button>
   );
 };
